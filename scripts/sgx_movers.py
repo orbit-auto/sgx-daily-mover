@@ -58,25 +58,45 @@ def load_universe():
     return df.dropna(subset=["yahoo_ticker"])
 
 
+class DataError(RuntimeError):
+    """Price data couldn't be fetched -- the job must FAIL (red), never
+    quietly post nothing."""
+
+
+def _download_chunk(chunk):
+    frames = {}
+    try:
+        data = yf.download(chunk, period=cfg.HISTORY_PERIOD, interval="1d",
+                           group_by="ticker", auto_adjust=False, threads=True,
+                           progress=False, timeout=cfg.DOWNLOAD_TIMEOUT_SECONDS)
+    except Exception as e:  # noqa: BLE001
+        print(f"  download error ({len(chunk)} tickers): {e}", file=sys.stderr)
+        return frames
+    for t in chunk:
+        try:
+            sub = data[t] if len(chunk) > 1 else data
+            sub = sub[["Close", "Volume"]].dropna(subset=["Close"])
+            if not sub.empty:
+                frames[t] = sub
+        except Exception:  # noqa: BLE001 -- one bad ticker must not sink the chunk
+            continue
+    return frames
+
+
 def _download(tickers):
+    """Small batches with a pause between them (Yahoo throttles cloud
+    servers), then one slower retry pass for tickers that came back empty."""
     frames = {}
     for i in range(0, len(tickers), cfg.DOWNLOAD_CHUNK):
-        chunk = tickers[i:i + cfg.DOWNLOAD_CHUNK]
-        try:
-            data = yf.download(chunk, period=cfg.HISTORY_PERIOD, interval="1d",
-                               group_by="ticker", auto_adjust=False,
-                               threads=True, progress=False)
-        except Exception as e:  # noqa: BLE001
-            print(f"  download error for chunk {i}: {e}", file=sys.stderr)
-            continue
-        for t in chunk:
-            try:
-                sub = data[t] if len(chunk) > 1 else data
-                sub = sub[["Close", "Volume"]].dropna(subset=["Close"])
-                if not sub.empty:
-                    frames[t] = sub
-            except Exception:  # noqa: BLE001 -- one bad ticker must not sink the chunk
-                continue
+        frames.update(_download_chunk(tickers[i:i + cfg.DOWNLOAD_CHUNK]))
+        time.sleep(cfg.DOWNLOAD_PAUSE_SECONDS)
+    missing = [t for t in tickers if t not in frames]
+    if missing:
+        print(f"  {len(missing)} tickers empty on first pass; retrying them...")
+        time.sleep(cfg.DOWNLOAD_PAUSE_SECONDS * 3)
+        for i in range(0, len(missing), cfg.DOWNLOAD_CHUNK // 2):
+            frames.update(_download_chunk(missing[i:i + cfg.DOWNLOAD_CHUNK // 2]))
+            time.sleep(cfg.DOWNLOAD_PAUSE_SECONDS)
     return frames
 
 
@@ -113,19 +133,32 @@ def compute_metrics(frames, names, asof):
 
 
 def load_session(universe, asof, wait_for_today):
+    """Returns metrics for `asof`, or None if SGX was closed that day.
+    Raises DataError if Yahoo returned too little data to tell."""
     names = dict(zip(universe["yahoo_ticker"], universe["name"]))
     tickers = list(names)
     attempts = cfg.READY_RETRIES + 1 if wait_for_today else 1
     for attempt in range(attempts):
+        t0 = time.time()
         frames = _download(tickers)
         metrics = compute_metrics(frames, names, asof)
+        got = len(frames) / max(len(tickers), 1)
         coverage = len(metrics) / max(len(frames), 1)
-        print(f"Downloaded {len(frames)}/{len(tickers)} tickers; "
-              f"{len(metrics)} have a {asof} bar ({coverage:.0%}).")
+        print(f"Downloaded {len(frames)}/{len(tickers)} tickers ({got:.0%}) in "
+              f"{time.time() - t0:.0f}s; {len(metrics)} have a {asof} bar ({coverage:.0%}).",
+              flush=True)
+        if got < cfg.MIN_DOWNLOAD_SHARE:
+            if attempt < attempts - 1:
+                time.sleep(cfg.READY_RETRY_SECONDS)
+                continue
+            raise DataError(
+                f"Yahoo returned data for only {len(frames)}/{len(tickers)} tickers "
+                f"(need {cfg.MIN_DOWNLOAD_SHARE:.0%}). Likely throttling -- nothing posted.")
         if coverage >= cfg.MIN_TODAY_COVERAGE:
             return metrics
         if attempt < attempts - 1:
-            print(f"  Not enough {asof} bars yet; retrying in {cfg.READY_RETRY_SECONDS}s...")
+            print(f"  Not enough {asof} bars yet; retrying in {cfg.READY_RETRY_SECONDS}s...",
+                  flush=True)
             time.sleep(cfg.READY_RETRY_SECONDS)
     return None
 
@@ -516,7 +549,19 @@ def main():
     asof = (dt.date.fromisoformat(args.asof) if args.asof
             else dt.datetime.now(SGT).date())
 
-    payload = build(asof, use_llm=not args.no_llm)
+    now = dt.datetime.now(SGT)
+    if asof == now.date() and now.time() < dt.time(*cfg.EARLIEST_RUN_SGT):
+        sys.exit(f"SGX hasn't closed yet (it's {now:%H:%M} SGT; today's update can run from "
+                 f"{cfg.EARLIEST_RUN_SGT[0]}:{cfg.EARLIEST_RUN_SGT[1]:02d}). For a test, pass a "
+                 "past trading day: --asof YYYY-MM-DD (the 'asof' box in Run workflow).")
+    try:
+        payload = build(asof, use_llm=not args.no_llm)
+    except DataError as e:
+        sys.exit(f"ERROR: {e}")
+    if payload["status"] == "closed":
+        # Visible in the GitHub run summary even though the job passes.
+        print(f"::warning::No SGX session data for {asof} -- treated as a market holiday, "
+              "nothing posted.")
     os.makedirs(os.path.dirname(cfg.OUT_JSON), exist_ok=True)
     if payload["status"] != "closed":
         title, blocks = build_blocks(payload)

@@ -16,7 +16,7 @@ on:
         type: boolean
         default: false
       asof:
-        description: "Optional session date YYYY-MM-DD to rebuild (posts it with --force unless dry run)"
+        description: "Session date YYYY-MM-DD. Needed before 17:05 SGT (market still open); blank = today"
         type: string
         default: ""
       channel:
@@ -35,6 +35,10 @@ concurrency:
 jobs:
   movers:
     runs-on: ubuntu-latest
+    # Fail well before a stuck run could drift far past 17:30 SGT.
+    timeout-minutes: 20
+    env:
+      PYTHONUNBUFFERED: "1"   # show progress in the log as it happens
     steps:
       - name: Check out repo
         uses: actions/checkout@v4
