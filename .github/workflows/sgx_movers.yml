@@ -19,6 +19,11 @@ on:
         description: "Optional session date YYYY-MM-DD to rebuild (posts it with --force unless dry run)"
         type: string
         default: ""
+      channel:
+        description: "Slack channel to post to"
+        type: choice
+        options: [test, main]
+        default: test
 
 permissions:
   contents: write
@@ -59,14 +64,16 @@ jobs:
             python sgx_movers.py
           fi
 
-      # Set EITHER the webhook secret OR the bot token + channel ID secrets.
+      # Channel: SLACK_CHANNEL_TEST by default -- the daily schedule also posts
+      # to test until this line is switched to the main channel. Manual runs
+      # pick test/main from the "channel" input. A channel secret may hold a
+      # channel ID (posted via SLACK_BOT_TOKEN) or a hooks.slack.com webhook URL.
       - name: Post to Slack
         if: ${{ !inputs.dry_run }}
         working-directory: scripts
         env:
-          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
           SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
-          SLACK_CHANNEL_ID: ${{ secrets.SLACK_CHANNEL_ID }}
+          SLACK_CHANNEL_ID: ${{ inputs.channel == 'main' && secrets.SLACK_CHANNEL_ID_ORBITMAIN || secrets.SLACK_CHANNEL_TEST }}
         run: |
           if [ -n "${{ inputs.asof }}" ]; then
             python send_sgx_movers_slack.py --force

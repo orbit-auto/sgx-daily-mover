@@ -69,6 +69,8 @@ def main():
     webhook = os.environ.get(cfg.SLACK_WEBHOOK_ENV)
     token = os.environ.get(cfg.SLACK_BOT_TOKEN_ENV)
     channel = os.environ.get(cfg.SLACK_CHANNEL_ENV)
+    if not webhook and (channel or "").startswith("https://hooks.slack.com/"):
+        webhook, channel = channel, None  # channel secret holds a webhook URL
     if webhook:
         post_webhook(webhook, payload["slack"])
     elif token and channel:
