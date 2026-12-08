@@ -540,6 +540,12 @@ def build(asof, use_llm=True):
     return payload
 
 
+def _fail(msg):
+    """Exit non-zero with a GitHub annotation, so the reason shows on the run summary."""
+    print(f"::error title=Movers build stopped::{msg}")
+    sys.exit(1)
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")  # Windows consoles default to cp1252
     ap = argparse.ArgumentParser()
@@ -551,13 +557,13 @@ def main():
 
     now = dt.datetime.now(SGT)
     if asof == now.date() and now.time() < dt.time(*cfg.EARLIEST_RUN_SGT):
-        sys.exit(f"SGX hasn't closed yet (it's {now:%H:%M} SGT; today's update can run from "
+        _fail(f"SGX hasn't closed yet (it's {now:%H:%M} SGT; today's update can run from "
                  f"{cfg.EARLIEST_RUN_SGT[0]}:{cfg.EARLIEST_RUN_SGT[1]:02d}). For a test, pass a "
                  "past trading day: --asof YYYY-MM-DD (the 'asof' box in Run workflow).")
     try:
         payload = build(asof, use_llm=not args.no_llm)
     except DataError as e:
-        sys.exit(f"ERROR: {e}")
+        _fail(str(e))
     if payload["status"] == "closed":
         # Visible in the GitHub run summary even though the job passes.
         print(f"::warning::No SGX session data for {asof} -- treated as a market holiday, "
