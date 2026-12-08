@@ -68,16 +68,16 @@ jobs:
             python sgx_movers.py
           fi
 
-      # Channel: SLACK_CHANNEL_TEST by default -- the daily schedule also posts
-      # to test until this line is switched to the main channel. Manual runs
-      # pick test/main from the "channel" input. A channel secret may hold a
-      # channel ID (posted via SLACK_BOT_TOKEN) or a hooks.slack.com webhook URL.
+      # Channel: the daily schedule posts to the MAIN channel
+      # (SLACK_CHANNEL_ID_ORBITMAIN). Manual runs default to test and can pick
+      # main from the "channel" input. A channel secret may hold a channel ID
+      # (posted via SLACK_BOT_TOKEN) or a hooks.slack.com webhook URL.
       - name: Post to Slack
         if: ${{ !inputs.dry_run }}
         working-directory: scripts
         env:
           SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
-          SLACK_CHANNEL_ID: ${{ inputs.channel == 'main' && secrets.SLACK_CHANNEL_ID_ORBITMAIN || secrets.SLACK_CHANNEL_TEST }}
+          SLACK_CHANNEL_ID: ${{ inputs.channel == 'test' && secrets.SLACK_CHANNEL_TEST || secrets.SLACK_CHANNEL_ID_ORBITMAIN }}
         run: |
           if [ -n "${{ inputs.asof }}" ]; then
             python send_sgx_movers_slack.py --force

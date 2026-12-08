@@ -36,12 +36,11 @@ All keys come from orbit.auto accounts.
 |---|---|
 | `GROQ_API_KEY` | Groq API key (console.groq.com -> API Keys) |
 | `SLACK_BOT_TOKEN` | Slack bot token (`xoxb-...`); invite the bot to both channels |
-| `SLACK_CHANNEL_TEST` | Test channel ID -- **default** for the daily schedule and manual runs |
-| `SLACK_CHANNEL_ID_ORBITMAIN` | Main channel ID -- manual runs with channel = main |
+| `SLACK_CHANNEL_TEST` | Test channel ID -- default for manual runs |
+| `SLACK_CHANNEL_ID_ORBITMAIN` | Main channel ID -- the daily schedule, and manual runs with channel = main |
 
 A channel secret may also hold an incoming-webhook URL instead of an ID; the sender detects it.
-To move the daily schedule to the main channel, change the `SLACK_CHANNEL_ID` line in
-`.github/workflows/sgx_movers.yml` to default to `SLACK_CHANNEL_ID_ORBITMAIN`. Posts are named
+Posts are named
 "SGX Daily Movers" if the Slack app has the `chat:write.customize` scope.
 
 ## Known limits
