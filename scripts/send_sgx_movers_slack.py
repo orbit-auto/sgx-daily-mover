@@ -25,10 +25,35 @@ import sgx_movers_config as cfg
 SGT = dt.timezone(dt.timedelta(hours=8))
 
 
+def fail(msg):
+    """Exit non-zero AND emit a GitHub annotation, so the reason shows on the
+    run's summary page (readable without opening the log)."""
+    print(f"::error title=Slack post failed::{msg}")
+    sys.exit(1)
+
+
+def _shape(value):
+    """Describe a secret's format without revealing it."""
+    if not value:
+        return "missing/empty"
+    v = value.strip()
+    if v.startswith("https://hooks.slack.com/"):
+        return "a webhook URL"
+    if v.startswith("xoxb-"):
+        return "a bot token (xoxb-)"
+    if v.startswith("xoxp-"):
+        return "a USER token (xoxp-)"
+    if v[:1] in "CGD" and v[1:].isalnum() and 8 <= len(v) <= 12:
+        return "a channel ID"
+    if v.startswith("#"):
+        return "a channel NAME (#...)"
+    return f"an unrecognised value ({len(v)} chars)"
+
+
 def post_webhook(url, message):
     resp = requests.post(url, json=message, timeout=20)
     if resp.status_code != 200:
-        sys.exit(f"Slack webhook returned {resp.status_code}: {resp.text[:300]}")
+        fail(f"Slack webhook returned {resp.status_code}: {resp.text[:300]}")
 
 
 def post_bot(token, channel, message):
@@ -43,7 +68,11 @@ def post_bot(token, channel, message):
         hint = ""
         if data.get("error") == "not_in_channel":
             hint = " (invite the bot to the channel: /invite @<bot name>)"
-        sys.exit(f"Slack chat.postMessage failed: {data.get('error') or resp.text[:300]}{hint}")
+        elif data.get("error") in ("invalid_auth", "not_authed", "account_inactive"):
+            hint = " (SLACK_BOT_TOKEN is not a valid bot token for this workspace)"
+        elif data.get("error") == "channel_not_found":
+            hint = " (check the channel ID, and that the bot is in the channel)"
+        fail(f"Slack chat.postMessage failed: {data.get('error') or resp.text[:300]}{hint}")
 
 
 def main():
@@ -66,9 +95,11 @@ def main():
               "Use --force to send anyway.")
         return
 
-    webhook = os.environ.get(cfg.SLACK_WEBHOOK_ENV)
-    token = os.environ.get(cfg.SLACK_BOT_TOKEN_ENV)
-    channel = os.environ.get(cfg.SLACK_CHANNEL_ENV)
+    webhook = (os.environ.get(cfg.SLACK_WEBHOOK_ENV) or "").strip()
+    token = (os.environ.get(cfg.SLACK_BOT_TOKEN_ENV) or "").strip()
+    channel = (os.environ.get(cfg.SLACK_CHANNEL_ENV) or "").strip()
+    print(f"Slack config: {cfg.SLACK_BOT_TOKEN_ENV} is {_shape(token)}; "
+          f"channel secret is {_shape(channel)}.")
     if not webhook and (channel or "").startswith("https://hooks.slack.com/"):
         webhook, channel = channel, None  # channel secret holds a webhook URL
     if webhook:
@@ -76,7 +107,8 @@ def main():
     elif token and channel:
         post_bot(token, channel, payload["slack"])
     else:
-        sys.exit(f"Set {cfg.SLACK_WEBHOOK_ENV}, or {cfg.SLACK_BOT_TOKEN_ENV} + {cfg.SLACK_CHANNEL_ENV}.")
+        fail(f"Can't post: {cfg.SLACK_BOT_TOKEN_ENV} is {_shape(token)}, channel secret is "
+             f"{_shape(channel)}. Needs a bot token (xoxb-) + channel ID, or a webhook URL.")
     print(f"Posted SGX movers for {payload['date']} to Slack.")
 
 
