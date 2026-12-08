@@ -1,0 +1,92 @@
+name: SGX Daily Top Movers
+
+on:
+  schedule:
+    # 09:15 UTC Mon-Fri = 17:15 Asia/Singapore, ~10 min after SGX's closing
+    # auction ends (~17:06). Target delivery is by 17:30 SGT; GitHub can start
+    # scheduled jobs late, and the script itself waits up to ~6 min for
+    # Yahoo's closing bars (sgx_movers_config.READY_RETRIES).
+    # NOTE: GitHub often skips the *first* scheduled slot after a workflow is
+    # added; committing to this file re-arms the cron.
+    - cron: "15 9 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: build the update but don't post to Slack"
+        type: boolean
+        default: false
+      asof:
+        description: "Optional session date YYYY-MM-DD to rebuild (posts it with --force unless dry run)"
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sgx-movers
+  cancel-in-progress: false
+
+jobs:
+  movers:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      # Refresh the stock list from SGX's securities list; if that call fails
+      # (e.g. blocked from the runner), keep the committed data/universe.csv.
+      - name: Refresh universe (best-effort)
+        working-directory: scripts
+        run: python get_universe.py || echo "Universe refresh failed -- using committed data/universe.csv"
+
+      - name: Build movers update
+        working-directory: scripts
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: |
+          if [ -n "${{ inputs.asof }}" ]; then
+            python sgx_movers.py --asof "${{ inputs.asof }}"
+          else
+            python sgx_movers.py
+          fi
+
+      # Set EITHER the webhook secret OR the bot token + channel ID secrets.
+      - name: Post to Slack
+        if: ${{ !inputs.dry_run }}
+        working-directory: scripts
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+          SLACK_CHANNEL_ID: ${{ secrets.SLACK_CHANNEL_ID }}
+        run: |
+          if [ -n "${{ inputs.asof }}" ]; then
+            python send_sgx_movers_slack.py --force
+          else
+            python send_sgx_movers_slack.py
+          fi
+
+      - name: Commit and push the record
+        if: ${{ !inputs.dry_run }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          [ -f output/sgx_movers.md ] && git add output/sgx_movers.md
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "SGX movers: $(TZ=Asia/Singapore date +%Y-%m-%d)"
+            for attempt in 1 2 3; do
+              git pull --rebase --autostash origin main && git push && break
+              echo "push attempt $attempt failed, retrying..."
+              sleep 5
+            done
+          fi
