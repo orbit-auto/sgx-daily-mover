@@ -1,24 +1,39 @@
-# SGX Top Movers — Tue 8 Dec 2026
+# SGX Top Movers — Wed 9 Dec 2026
 
 ## Gainers
 
-**1. Katrina Group (1A0)** · *Consumer Cyclical*
+**1. Foundation Healthcare Holdings (FHH)** · *Healthcare*
 
-`S$0.064`  **+6.7%**  ·  S$118k traded (0.3x avg vol)  ·  Mkt cap S$16.4m
+`S$0.615`  **+6.0%**  ·  S$866k traded (0.6x avg vol)  ·  Mkt cap S$817.1m
 
 ↳ No company-specific news
 
 ## Losers
 
-**1. First Resources (EB5)** · *Consumer Defensive*
+**1. AEM Holdings (AWX)** · *Technology*
 
-`S$2.47`  **-8.2%**  ·  S$11.7m traded (1.7x avg vol)  ·  Mkt cap S$3.8b
+`S$5.00`  **-13.9%**  ·  S$64.7m traded (2.2x avg vol)  ·  Mkt cap S$1.6b
 
-↳ Headline: First Resources falls 8.2% after Nestle and Bunge halt purchases
+↳ Headline: Jefferies slashed target price for AEM from $13.20 to $6.40 on growing competitive risks
 
-**2. AvePoint (AVP)** · *Technology*
+**2. International Cement Group (KUO)** · *Basic Materials*
 
-`S$23.46`  **-5.1%**  ·  S$163k traded (0.3x avg vol)  ·  Mkt cap S$4.9b
+`S$0.046`  **-6.1%**  ·  S$80k traded (0.3x avg vol)  ·  Mkt cap S$263.8m
 
-↳ Headline: Form 4 Avepoint Inc: Tianyi Jiang (Director, CEO) For: 4 December By Investing.com
+↳ No company-specific news
 
+**3. Koh Brothers Eco Engineering (5HV)** · *Industrials*
+
+`S$0.050`  **-5.7%**  ·  S$103k traded (0.5x avg vol)  ·  Mkt cap S$140.9m
+
+↳ Headline: Koh Brothers Eco seeks 564M new shares at $0.049
+
+**4. ASTI Holdings (575)** · *Technology*
+
+`S$0.067`  **-5.6%**  ·  S$115k traded (0.4x avg vol)  ·  Mkt cap S$52.4m
+
+↳ No company-specific news
+
+## Sector clusters
+
+- Technology: 2 names down >5% (AWX, 575)
