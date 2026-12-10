@@ -1,39 +1,24 @@
-# SGX Top Movers — Wed 9 Dec 2026
+# SGX Top Movers — Thu 10 Dec 2026
 
 ## Gainers
 
-**1. Foundation Healthcare Holdings (FHH)** · *Healthcare*
+**1. Singapore Airlines (C6L)** · *Industrials*
 
-`S$0.615`  **+6.0%**  ·  S$866k traded (0.6x avg vol)  ·  Mkt cap S$817.1m
+`S$6.74`  **+6.5%**  ·  S$78.3m traded (1.6x avg vol)  ·  Mkt cap S$21.3b
 
-↳ No company-specific news
+↳ Headline: Singapore Airlines agrees up to £720 million Air India investment
 
 ## Losers
 
-**1. AEM Holdings (AWX)** · *Technology*
+**1. Oiltek International (HQU)** · *Industrials*
 
-`S$5.00`  **-13.9%**  ·  S$64.7m traded (2.2x avg vol)  ·  Mkt cap S$1.6b
-
-↳ Headline: Jefferies slashed target price for AEM from $13.20 to $6.40 on growing competitive risks
-
-**2. International Cement Group (KUO)** · *Basic Materials*
-
-`S$0.046`  **-6.1%**  ·  S$80k traded (0.3x avg vol)  ·  Mkt cap S$263.8m
+`S$0.945`  **-5.0%**  ·  S$387k traded (0.8x avg vol)  ·  Mkt cap S$405.4m
 
 ↳ No company-specific news
 
-**3. Koh Brothers Eco Engineering (5HV)** · *Industrials*
+**2. First Resources (EB5)** · *Consumer Defensive*
 
-`S$0.050`  **-5.7%**  ·  S$103k traded (0.5x avg vol)  ·  Mkt cap S$140.9m
+`S$2.46`  **-5.0%**  ·  S$7.6m traded (1.1x avg vol)  ·  Mkt cap S$3.8b
 
-↳ Headline: Koh Brothers Eco seeks 564M new shares at $0.049
+↳ Headline: Citi downgrades First Resources to ‘neutral’ as upside looks ‘capped’
 
-**4. ASTI Holdings (575)** · *Technology*
-
-`S$0.067`  **-5.6%**  ·  S$115k traded (0.4x avg vol)  ·  Mkt cap S$52.4m
-
-↳ No company-specific news
-
-## Sector clusters
-
-- Technology: 2 names down >5% (AWX, 575)
