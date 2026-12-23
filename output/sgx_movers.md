@@ -1,37 +1,36 @@
-# SGX Top Movers — Tue 22 Dec 2026
+# SGX Top Movers — Wed 23 Dec 2026
 
 ## Gainers
 
-**1. Katrina Group (1A0)** · *Consumer Cyclical*
+**1. Seatrium (5E2)** · *Energy*
 
-`S$0.096`  **+20.0%**  ·  S$4.2m traded (4.9x avg vol)  ·  Mkt cap S$24.7m
+`S$1.45`  **+7.4%**  ·  S$37.3m traded (1.0x avg vol)  ·  Mkt cap S$4.9b
 
-↳ No company-specific news
+↳ Headline: Seatrium supplier BloomFoss eyes Catalist listing
 
-**2. International Cement Group (KUO)** · *Basic Materials*
+**2. Banyan Tree Holdings (B58)** · *Consumer Cyclical*
 
-`S$0.055`  **+10.0%**  ·  S$1.2m traded (5.4x avg vol)  ·  Mkt cap S$315.4m
+`S$0.450`  **+7.1%**  ·  S$315k traded (1.4x avg vol)  ·  Mkt cap S$390.4m
 
-↳ No company-specific news
+↳ Headline: Banyan Group Residences Launches Angsana Beach Residences Astrea, the First Phase of a New Waterfront Living Collection at Laguna Phuket
 
-**3. MetaOptics (9MT)** · *Technology*
+**3. SIIC Environment Holdings (BHK)** · *Utilities*
 
-`S$0.205`  **+7.3%**  ·  S$128k traded (1.2x avg vol)  ·  Mkt cap S$50.5m
+`S$0.250`  **+6.4%**  ·  S$1.7m traded (3.0x avg vol)  ·  Mkt cap S$643.9m
 
-↳ No company-specific news
+↳ Headline: SIIC Environment Holdings Ltd. Market Cap – SGX:BHK
 
-**4. Accrelist (QZG)** · *Healthcare*
+**4. Koh Brothers Eco Engineering (5HV)** · *Industrials*
 
-`S$0.056`  **+5.7%**  ·  S$558k traded (4.4x avg vol)  ·  Mkt cap S$18.0m
+`S$0.056`  **+5.7%**  ·  S$2.0m traded (9.4x avg vol)  ·  Mkt cap S$158.3m
 
-↳ No company-specific news
+↳ Headline: Koh Brothers Eco Engineering closes 5.7% higher following settlement with JV partner
 
-**5. Addvalue Technologies (A31)** · *Technology*
+## Losers
 
-`S$0.120`  **+5.3%**  ·  S$15.6m traded (2.7x avg vol)  ·  Mkt cap S$441.8m
+**1. Addvalue Technologies (A31)** · *Technology*
 
-↳ No company-specific news
+`S$0.113`  **-5.8%**  ·  S$12.6m traded (2.2x avg vol)  ·  Mkt cap S$416.0m
 
-## Sector clusters
+↳ Headline: Addvalue Technologies Ltd Market Cap – SWB:DDU
 
-- Technology: 2 names up >5% (9MT, A31)
