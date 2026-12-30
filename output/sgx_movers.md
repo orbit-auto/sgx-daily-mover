@@ -1,52 +1,36 @@
-# SGX Top Movers — Tue 29 Dec 2026
+# SGX Top Movers — Wed 30 Dec 2026
 
 ## Gainers
 
-**1. InnoTek (M14)** · *Industrials*
+**1. Seatrium (5E2)** · *Energy*
 
-`S$0.450`  **+8.4%**  ·  S$675k traded (2.8x avg vol)  ·  Mkt cap S$116.0m
-
-↳ Headline: LG Innotek : to Unveil Innovative Solutions for the Physical AI Era at CES 2027
-
-**2. Mi Material Holding (MIM)** · *Technology*
-
-`S$1.63`  **+7.9%**  ·  S$1.6m traded (1.4x avg vol)  ·  Mkt cap S$806.8m
+`S$1.57`  **+9.8%**  ·  S$55.7m traded (1.9x avg vol)  ·  Mkt cap S$5.3b
 
 ↳ No company-specific news
 
-**3. CNMC Goldmine Holdings (5TP)** · *Basic Materials*
+**2. Katrina Group (1A0)** · *Consumer Cyclical*
 
-`S$0.990`  **+7.6%**  ·  S$5.5m traded (2.8x avg vol)  ·  Mkt cap S$399.2m
-
-↳ No company-specific news
-
-**4. Nam Cheong (1MZ)** · *Industrials*
-
-`S$0.885`  **+7.3%**  ·  S$2.6m traded (5.8x avg vol)  ·  Mkt cap S$355.0m
+`S$0.136`  **+6.3%**  ·  S$1.9m traded (0.9x avg vol)  ·  Mkt cap S$35.0m
 
 ↳ No company-specific news
 
-**5. Oiltek International (HQU)** · *Industrials*
+**3. Nam Cheong (1MZ)** · *Industrials*
 
-`S$0.985`  **+6.5%**  ·  S$691k traded (1.3x avg vol)  ·  Mkt cap S$422.6m
+`S$0.940`  **+6.2%**  ·  S$3.3m traded (5.7x avg vol)  ·  Mkt cap S$377.0m
+
+↳ No company-specific news
+
+**4. SIIC Environment Holdings (BHK)** · *Utilities*
+
+`S$0.265`  **+6.0%**  ·  S$993k traded (1.4x avg vol)  ·  Mkt cap S$682.6m
 
 ↳ No company-specific news
 
 ## Losers
 
-**1. Katrina Group (1A0)** · *Consumer Cyclical*
+**1. Q & M Dental Group (Singapore) (QC7)** · *Healthcare*
 
-`S$0.128`  **-16.9%**  ·  S$5.4m traded (2.9x avg vol)  ·  Mkt cap S$32.9m
-
-↳ No company-specific news
-
-**2. Medi Lifestyle (Z4D)** · *Healthcare*
-
-`S$0.050`  **-5.7%**  ·  S$281k traded (1.8x avg vol)  ·  Mkt cap S$37.3m
+`S$0.440`  **-5.4%**  ·  S$482k traded (3.8x avg vol)  ·  Mkt cap S$424.2m
 
 ↳ No company-specific news
 
-## Sector clusters
-
-- Industrials: 4 names up >5% (M14, 1MZ, HQU, I07)
-- Technology: 3 names up >5% (MIM, PCT, 575)
