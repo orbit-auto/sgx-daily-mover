@@ -1,36 +1,16 @@
-# SGX Top Movers — Wed 30 Dec 2026
+# SGX Top Movers — Thu 31 Dec 2026
 
 ## Gainers
 
-**1. Seatrium (5E2)** · *Energy*
+**1. SIIC Environment Holdings (BHK)** · *Utilities*
 
-`S$1.57`  **+9.8%**  ·  S$55.7m traded (1.9x avg vol)  ·  Mkt cap S$5.3b
+`S$0.305`  **+15.1%**  ·  S$3.3m traded (4.6x avg vol)  ·  Mkt cap S$785.6m
 
-↳ No company-specific news
+↳ Headline: Shanghai Industrial moves to take SIIC Environment private in $281M buyout
 
-**2. Katrina Group (1A0)** · *Consumer Cyclical*
+**2. AvePoint (AVP)** · *Technology*
 
-`S$0.136`  **+6.3%**  ·  S$1.9m traded (0.9x avg vol)  ·  Mkt cap S$35.0m
+`S$28.82`  **+13.2%**  ·  S$309k traded (0.9x avg vol)  ·  Mkt cap S$6.1b
 
-↳ No company-specific news
-
-**3. Nam Cheong (1MZ)** · *Industrials*
-
-`S$0.940`  **+6.2%**  ·  S$3.3m traded (5.7x avg vol)  ·  Mkt cap S$377.0m
-
-↳ No company-specific news
-
-**4. SIIC Environment Holdings (BHK)** · *Utilities*
-
-`S$0.265`  **+6.0%**  ·  S$993k traded (1.4x avg vol)  ·  Mkt cap S$682.6m
-
-↳ No company-specific news
-
-## Losers
-
-**1. Q & M Dental Group (Singapore) (QC7)** · *Healthcare*
-
-`S$0.440`  **-5.4%**  ·  S$482k traded (3.8x avg vol)  ·  Mkt cap S$424.2m
-
-↳ No company-specific news
+↳ Headline: AvePoint (AVPT) Just Surged to All-Time High Ahead of 2027. Here’s Why
 
